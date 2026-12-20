@@ -21,6 +21,7 @@ COPY crawler /app/crawler
 COPY etl /app/etl
 
 RUN mkdir -p /app/data/raw /app/data/parquet /app/data/fixtures /app/data/quality && \
+    sed -i 's/\r$//' /app/backend/entrypoint.sh && \
     chmod +x /app/backend/entrypoint.sh
 
 WORKDIR /app/backend
